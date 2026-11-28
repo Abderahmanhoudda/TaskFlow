@@ -332,3 +332,7 @@ cd ../client && npm run test:e2e   # also refreshes screenshots/
 - **E2E mutates the development database** — the suite creates/edits/deletes its
   own `E2E test task` and registers `e2e-tester@taskflow.dev`; the demo account
   itself is left intact.
+
+## License
+
+No `LICENSE` file is included. Contact the repository owner for reuse terms.

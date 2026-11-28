@@ -32,12 +32,13 @@ const STATUSES = ['To Do', 'In Progress', 'Done'];
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
 
-// JWT secret: environment variable preferred, dev fallback with a loud warning
-const JWT_SECRET = process.env.JWT_SECRET || 'taskflow_secret_key';
-if (!process.env.JWT_SECRET) {
-    console.warn(
-        '[security] JWT_SECRET is not set - using an insecure development fallback. ' +
-        'Create server/.env from .env.example before any real deployment.'
+// JWT secret: production must supply a strong value; only tests use the fallback.
+const IS_PRODUCTION = (process.env.NODE_ENV || 'development') === 'production';
+const DEV_SECRET = 'taskflow_secret_key';
+const JWT_SECRET = process.env.JWT_SECRET || (IS_PRODUCTION ? '' : DEV_SECRET);
+if (IS_PRODUCTION && JWT_SECRET.length < 32) {
+    throw new Error(
+        '[security] JWT_SECRET must be set to a random value of at least 32 characters in production.'
     );
 }
 
