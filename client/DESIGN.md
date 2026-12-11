@@ -1,49 +1,49 @@
 ---
 version: alpha
 name: TaskFlow
-description: Neutral dark task workspace using Manrope typography, flat #000000/#181818 surfaces, and sky accent.
+description: Nordic Teal & Slate dual-tone workspace using Geist typography, Geist Mono metrics, #0F172A navigation rail, #F8FAFC workspace canvas, and #0F766E teal accent.
 colors:
-  primary: "#3069f0"
-  primary-hover: "#2558d9"
-  accent: "#3ab4e8"
-  background: "#000000"
-  surface: "#181818"
-  surface-alt: "#1f1f1f"
-  surface-elevated: "#272727"
-  border: "#272727"
-  border-strong: "#313131"
-  text-primary: "#ffffff"
-  text-secondary: "#d4d4d4"
-  text-muted: "#a3a3a3"
-  success: "#34d399"
-  warning: "#fbbf24"
-  danger: "#f87171"
-  focus: "#3ab4e8"
+  primary: "#0f766e"
+  primary-hover: "#115e59"
+  accent: "#0f766e"
+  background: "#f8fafc"
+  surface: "#ffffff"
+  surface-alt: "#f1f5f9"
+  surface-elevated: "#e2e8f0"
+  border: "#e2e8f0"
+  border-strong: "#cbd5e1"
+  text-primary: "#0f172a"
+  text-secondary: "#334155"
+  text-muted: "#64748b"
+  success: "#047857"
+  warning: "#b45309"
+  danger: "#b91c1c"
+  focus: "#0f766e"
 typography:
   h1:
-    fontFamily: Manrope
+    fontFamily: Geist
     fontSize: 24px
     fontWeight: 600
     lineHeight: 1.33
     letterSpacing: -0.02em
   h2:
-    fontFamily: Manrope
+    fontFamily: Geist
     fontSize: 20px
     fontWeight: 600
     lineHeight: 1.4
     letterSpacing: -0.02em
   h3:
-    fontFamily: Manrope
+    fontFamily: Geist
     fontSize: 16px
     fontWeight: 600
     lineHeight: 1.5
   body-md:
-    fontFamily: Manrope
+    fontFamily: Geist
     fontSize: 16px
     fontWeight: 400
     lineHeight: 1.5
   body-sm:
-    fontFamily: Manrope
+    fontFamily: Geist
     fontSize: 14px
     fontWeight: 500
     lineHeight: 1.43
