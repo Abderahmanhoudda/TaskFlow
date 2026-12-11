@@ -1,24 +1,24 @@
 ---
 version: alpha
 name: TaskFlow
-description: Nordic Teal & Slate dual-tone workspace using Geist typography, Geist Mono metrics, #0F172A navigation rail, #F8FAFC workspace canvas, and #0F766E teal accent.
+description: Supabase-inspired Obsidian & Emerald Tech workspace using Geist typography, Geist Mono metrics, #090D0C/#111614 surfaces, and #10B981/#34D399 emerald accents.
 colors:
-  primary: "#0f766e"
-  primary-hover: "#115e59"
-  accent: "#0f766e"
-  background: "#f8fafc"
-  surface: "#ffffff"
-  surface-alt: "#f1f5f9"
-  surface-elevated: "#e2e8f0"
-  border: "#e2e8f0"
-  border-strong: "#cbd5e1"
-  text-primary: "#0f172a"
-  text-secondary: "#334155"
-  text-muted: "#64748b"
-  success: "#047857"
-  warning: "#b45309"
-  danger: "#b91c1c"
-  focus: "#0f766e"
+  primary: "#10b981"
+  primary-hover: "#34d399"
+  accent: "#34d399"
+  background: "#090d0c"
+  surface: "#111614"
+  surface-alt: "#171d1a"
+  surface-elevated: "#1e2622"
+  border: "#222b27"
+  border-strong: "#2f3b35"
+  text-primary: "#f8fafc"
+  text-secondary: "#d1d5db"
+  text-muted: "#9ca3af"
+  success: "#34d399"
+  warning: "#fbbf24"
+  danger: "#f87171"
+  focus: "#34d399"
 typography:
   h1:
     fontFamily: Geist
