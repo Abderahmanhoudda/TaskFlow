@@ -20,7 +20,6 @@ import {
     IconPlay,
     IconPlus,
     IconSearch,
-    IconSparkles,
     IconX,
 } from '../components/Icons';
 import {
@@ -59,6 +58,7 @@ const DashboardPage = () => {
     const [busyTaskId, setBusyTaskId] = useState<number | null>(null);
     const [toasts, setToasts] = useState<ToastItem[]>([]);
     const toastIdRef = useRef(0);
+    const searchInputRef = useRef<HTMLInputElement>(null);
 
     // Filters ----------------------------------------------------
     const [query, setQuery] = useState('');
@@ -181,8 +181,49 @@ const DashboardPage = () => {
         }
     };
 
+    // Keyboard shortcuts: `/` focuses search, `n` opens new task modal
+    useEffect(() => {
+        const onKeyDown = (e: KeyboardEvent) => {
+            if (modalOpen || pendingDelete !== null || e.metaKey || e.ctrlKey || e.altKey) return;
+            const target = e.target as HTMLElement | null;
+            const tag = target?.tagName;
+            if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target?.isContentEditable) {
+                return;
+            }
+            if (e.key === '/') {
+                e.preventDefault();
+                searchInputRef.current?.focus();
+            } else if (e.key === 'n' || e.key === 'N') {
+                e.preventDefault();
+                setEditingTask(null);
+                setModalError('');
+                setModalOpen(true);
+            }
+        };
+        document.addEventListener('keydown', onKeyDown);
+        return () => document.removeEventListener('keydown', onKeyDown);
+    }, [modalOpen, pendingDelete]);
+
     const handleToggle = async (task: Task) => {
         const nextStatus = task.status === 'Done' ? 'To Do' : 'Done';
+        setBusyTaskId(task.id);
+        try {
+            const updated = await tasksApi.update(task.id, { status: nextStatus });
+            setTasks((prev) => prev.map((t) => (t.id === updated.id ? updated : t)));
+            refreshStats();
+        } catch (err) {
+            if (isAuthError(err)) {
+                forceLogout();
+                return;
+            }
+            showToast('error', errorMessage(err, 'Could not update the task'));
+        } finally {
+            setBusyTaskId(null);
+        }
+    };
+
+    const handleCycleActive = async (task: Task) => {
+        const nextStatus = task.status === 'In Progress' ? 'To Do' : 'In Progress';
         setBusyTaskId(task.id);
         try {
             const updated = await tasksApi.update(task.id, { status: nextStatus });
@@ -253,7 +294,9 @@ const DashboardPage = () => {
             value: stats?.total_tasks ?? 0,
             icon: <IconList size={18} />,
             tone: 'blue',
-            hint: 'All tasks on your board',
+            hint: 'Show all tasks',
+            active: !filtersActive,
+            onClick: clearFilters,
         },
         {
             key: 'done',
@@ -261,7 +304,9 @@ const DashboardPage = () => {
             value: stats?.done_count ?? 0,
             icon: <IconCheckCircle size={18} />,
             tone: 'green',
-            hint: 'Tasks marked as done',
+            hint: 'Filter done tasks',
+            active: statusFilter === 'Done',
+            onClick: () => setStatusFilter((cur) => (cur === 'Done' ? 'All' : 'Done')),
         },
         {
             key: 'progress',
@@ -269,7 +314,9 @@ const DashboardPage = () => {
             value: stats?.in_progress_count ?? 0,
             icon: <IconPlay size={18} />,
             tone: 'violet',
-            hint: 'Currently being worked on',
+            hint: 'Filter active tasks',
+            active: statusFilter === 'In Progress',
+            onClick: () => setStatusFilter((cur) => (cur === 'In Progress' ? 'All' : 'In Progress')),
         },
         {
             key: 'todo',
@@ -277,7 +324,9 @@ const DashboardPage = () => {
             value: stats?.todo_count ?? 0,
             icon: <IconClock size={18} />,
             tone: 'amber',
-            hint: 'Waiting to be started',
+            hint: 'Filter pending tasks',
+            active: statusFilter === 'To Do',
+            onClick: () => setStatusFilter((cur) => (cur === 'To Do' ? 'All' : 'To Do')),
         },
         {
             key: 'high',
@@ -285,7 +334,9 @@ const DashboardPage = () => {
             value: stats?.high_priority_count ?? 0,
             icon: <IconFlag size={18} />,
             tone: 'rose',
-            hint: 'Needs attention first',
+            hint: 'Filter high priority',
+            active: priorityFilter === 'High',
+            onClick: () => setPriorityFilter((cur) => (cur === 'High' ? 'All' : 'High')),
         },
     ];
 
@@ -294,7 +345,8 @@ const DashboardPage = () => {
             ? Math.round((stats.done_count / stats.total_tasks) * 100)
             : 0;
 
-    const firstName = (user?.name || '').split(' ')[0] || 'there';
+    const firstName = (user?.name || '').split(' ')[0] || 'Workspace';
+    const openCount = (stats?.todo_count ?? 0) + (stats?.in_progress_count ?? 0);
 
     // Loading / error states -------------------------------------
     if (loadState === 'loading') {
@@ -368,7 +420,6 @@ const DashboardPage = () => {
                         <IconMenu size={20} />
                     </button>
                     <div className="topbar-title">
-                        <span className="topbar-eyebrow">Workspace</span>
                         <h1>Dashboard</h1>
                     </div>
                     <div className="topbar-actions">
@@ -385,19 +436,14 @@ const DashboardPage = () => {
                 </header>
 
                 <div className="content">
-                    {/* Welcome banner */}
+                    {/* Workspace summary */}
                     <section className="welcome">
                         <div className="welcome-copy">
-                            <span className="welcome-chip">
-                                <IconSparkles size={13} /> Welcome back
-                            </span>
-                            <h2>Hey {firstName} 👋</h2>
+                            <h2>{firstName}&apos;s board</h2>
                             <p>
                                 {stats && stats.total_tasks > 0
-                                    ? `You have ${stats.todo_count + stats.in_progress_count} open ${
-                                          stats.todo_count + stats.in_progress_count === 1 ? 'task' : 'tasks'
-                                      } — keep the momentum going.`
-                                    : 'Your board is empty — create your first task to get started.'}
+                                    ? `${openCount} open ${openCount === 1 ? 'task' : 'tasks'} · ${stats.done_count} completed`
+                                    : 'No tasks yet. Create your first task to start tracking.'}
                             </p>
                         </div>
                         <div className="welcome-progress">
@@ -413,7 +459,10 @@ const DashboardPage = () => {
                                 aria-valuemax={100}
                                 aria-label="Task completion"
                             >
-                                <span className="progress-fill" style={{ width: `${completionPct}%` }} />
+                                <span
+                                    className="progress-fill"
+                                    style={{ transform: `scaleX(${completionPct / 100})` }}
+                                />
                             </div>
                             <div className="progress-sub">
                                 {stats?.done_count ?? 0} of {stats?.total_tasks ?? 0} tasks completed
@@ -421,17 +470,23 @@ const DashboardPage = () => {
                         </div>
                     </section>
 
-                    {/* Stats */}
+                    {/* Interactive stat filter bar */}
                     <section className="stats-grid" aria-label="Task statistics">
                         {statCards.map((card) => (
-                            <div key={card.key} className="stat-card">
+                            <button
+                                key={card.key}
+                                type="button"
+                                className={`stat-card${card.active ? ' stat-card--active' : ''}`}
+                                aria-pressed={card.active}
+                                onClick={card.onClick}
+                            >
                                 <div className={`stat-icon stat-${card.tone}`}>{card.icon}</div>
                                 <div className="stat-info">
                                     <span className="stat-value">{card.value}</span>
                                     <span className="stat-label">{card.label}</span>
                                 </div>
                                 <span className="stat-hint">{card.hint}</span>
-                            </div>
+                            </button>
                         ))}
                     </section>
 
@@ -449,9 +504,10 @@ const DashboardPage = () => {
                                 <div className="search-box">
                                     <IconSearch size={16} />
                                     <input
+                                        ref={searchInputRef}
                                         type="search"
                                         className="search-input"
-                                        placeholder="Search title or description..."
+                                        placeholder="Search tasks..."
                                         value={query}
                                         onChange={(e) => setQuery(e.target.value)}
                                         aria-label="Search tasks"
@@ -534,6 +590,7 @@ const DashboardPage = () => {
                                             task={task}
                                             busy={busyTaskId === task.id}
                                             onToggle={handleToggle}
+                                            onCycleActive={handleCycleActive}
                                             onEdit={openEdit}
                                             onDelete={setPendingDelete}
                                         />

@@ -22,7 +22,7 @@ describe('App routing', () => {
         render(<App />);
 
         expect(
-            screen.getByRole('heading', { name: /welcome back/i })
+            screen.getByRole('heading', { name: /sign in to taskflow/i })
         ).toBeInTheDocument();
     });
 
@@ -47,7 +47,7 @@ describe('App routing', () => {
 
         render(<App />);
 
-        expect(screen.queryByRole('heading', { name: /welcome back/i })).toBeNull();
+        expect(screen.queryByRole('heading', { name: /sign in to taskflow/i })).toBeNull();
         expect(
             await screen.findByRole('heading', { level: 1, name: 'Dashboard' })
         ).toBeInTheDocument();
@@ -59,7 +59,7 @@ describe('App routing', () => {
         render(<App />);
 
         expect(
-            screen.getByRole('heading', { name: /welcome back/i })
+            screen.getByRole('heading', { name: /sign in to taskflow/i })
         ).toBeInTheDocument();
     });
 });

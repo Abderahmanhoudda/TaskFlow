@@ -51,9 +51,6 @@ const RegisterPage = () => {
 
     return (
         <div className="auth-page">
-            <div className="auth-glow auth-glow-1" aria-hidden="true" />
-            <div className="auth-glow auth-glow-2" aria-hidden="true" />
-
             <div className="auth-card">
                 <div className="auth-brand">
                     <span className="brand-mark brand-mark-lg">
@@ -66,7 +63,7 @@ const RegisterPage = () => {
 
                 <div className="auth-heading">
                     <h1>Create your account</h1>
-                    <p>Start organizing your tasks in seconds</p>
+                    <p>Set up your personal task workspace</p>
                 </div>
 
                 {error && (

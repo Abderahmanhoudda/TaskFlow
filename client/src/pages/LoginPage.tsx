@@ -50,9 +50,6 @@ const LoginPage = () => {
 
     return (
         <div className="auth-page">
-            <div className="auth-glow auth-glow-1" aria-hidden="true" />
-            <div className="auth-glow auth-glow-2" aria-hidden="true" />
-
             <div className="auth-card">
                 <div className="auth-brand">
                     <span className="brand-mark brand-mark-lg">
@@ -64,8 +61,8 @@ const LoginPage = () => {
                 </div>
 
                 <div className="auth-heading">
-                    <h1>Welcome back</h1>
-                    <p>Sign in to continue to your dashboard</p>
+                    <h1>Sign in to TaskFlow</h1>
+                    <p>Open your task workspace and active board</p>
                 </div>
 
                 {error && (
@@ -83,8 +80,12 @@ const LoginPage = () => {
                             className="input"
                             placeholder="you@example.com"
                             value={email}
-                            onChange={(e) => setEmail(e.target.value)}
+                            onChange={(e) => {
+                                setEmail(e.target.value);
+                                if (error) setError('');
+                            }}
                             autoComplete="email"
+                            aria-invalid={Boolean(error && !email.trim())}
                             disabled={loading}
                         />
                     </div>
@@ -95,10 +96,14 @@ const LoginPage = () => {
                             id="password"
                             type="password"
                             className="input"
-                            placeholder="••••••••"
+                            placeholder="Enter your password"
                             value={password}
-                            onChange={(e) => setPassword(e.target.value)}
+                            onChange={(e) => {
+                                setPassword(e.target.value);
+                                if (error) setError('');
+                            }}
                             autoComplete="current-password"
+                            aria-invalid={Boolean(error && !password)}
                             disabled={loading}
                         />
                     </div>

@@ -31,7 +31,7 @@ describe('LoginPage', () => {
         renderLogin();
 
         expect(
-            screen.getByRole('heading', { name: /welcome back/i })
+            screen.getByRole('heading', { name: /sign in to taskflow/i })
         ).toBeInTheDocument();
         expect(screen.getByLabelText(/email address/i)).toBeInTheDocument();
         expect(screen.getByLabelText(/^password$/i)).toBeInTheDocument();
@@ -89,7 +89,7 @@ describe('LoginPage', () => {
         expect(getToken()).toBeNull();
         // Still on the login page
         expect(
-            screen.getByRole('heading', { name: /welcome back/i })
+            screen.getByRole('heading', { name: /sign in to taskflow/i })
         ).toBeInTheDocument();
     });
 

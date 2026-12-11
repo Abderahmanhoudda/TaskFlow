@@ -2,11 +2,12 @@
 // Displays a single task with status toggle, badges, due date, edit and delete
 
 import type { Task } from '../utils/api';
-import { IconCalendar, IconCheck, IconPencil, IconTrash } from './Icons';
+import { IconCalendar, IconCheck, IconPencil, IconPlay, IconTrash } from './Icons';
 
 interface TaskCardProps {
     task: Task;
     onToggle: (task: Task) => void;
+    onCycleActive?: (task: Task) => void;
     onEdit: (task: Task) => void;
     onDelete: (task: Task) => void;
     busy?: boolean;
@@ -37,8 +38,9 @@ const formatDue = (value: string | null): string => {
     });
 };
 
-const TaskCard = ({ task, onToggle, onEdit, onDelete, busy }: TaskCardProps) => {
+const TaskCard = ({ task, onToggle, onCycleActive, onEdit, onDelete, busy }: TaskCardProps) => {
     const done = task.status === 'Done';
+    const inProgress = task.status === 'In Progress';
     const overdue = !done && isOverdue(task.due_date);
 
     return (
@@ -82,6 +84,22 @@ const TaskCard = ({ task, onToggle, onEdit, onDelete, busy }: TaskCardProps) => 
                     </span>
 
                     <div className="task-actions">
+                        {!done && onCycleActive && (
+                            <button
+                                type="button"
+                                className="btn-inline-action"
+                                onClick={() => onCycleActive(task)}
+                                disabled={busy}
+                                aria-label={
+                                    inProgress
+                                        ? `Move "${task.title}" to To Do`
+                                        : `Start "${task.title}"`
+                                }
+                            >
+                                <IconPlay size={12} />
+                                <span>{inProgress ? 'Pause' : 'Start'}</span>
+                            </button>
+                        )}
                         <button
                             type="button"
                             className="icon-btn"

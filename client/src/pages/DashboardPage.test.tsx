@@ -141,7 +141,7 @@ describe('Dashboard - data loading', () => {
         createApi();
         renderDashboard();
 
-        expect(await screen.findByText(/hey demo/i)).toBeInTheDocument();
+        expect(await screen.findByText(/demo's board/i)).toBeInTheDocument();
 
         // Stats: the total card shows the API-provided count
         const totalCard = screen.getByText('Total tasks').closest('.stat-card');
@@ -175,7 +175,7 @@ describe('Dashboard - data loading', () => {
 
         await userEvent.click(screen.getByRole('button', { name: /try again/i }));
 
-        expect(await screen.findByText(/hey demo/i)).toBeInTheDocument();
+        expect(await screen.findByText(/demo's board/i)).toBeInTheDocument();
     });
 
     test('redirects to login and clears the token when the session expired', async () => {
@@ -398,6 +398,34 @@ describe('Dashboard - toggle status', () => {
                 })
             ).toBeInTheDocument();
         });
+    });
+
+    test('moves a task between To Do and In Progress inline without opening the modal', async () => {
+        const userEvt = userEvent.setup();
+        createApi();
+        renderDashboard();
+        await screen.findByText('Design system tokens');
+
+        await userEvt.click(
+            screen.getByRole('button', { name: /start "write api documentation"/i })
+        );
+
+        await waitFor(() => {
+            expect(
+                screen.getByRole('button', { name: /move "write api documentation" to to do/i })
+            ).toBeInTheDocument();
+        });
+        expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    });
+
+    test('focuses search when pressing / outside inputs', async () => {
+        const userEvt = userEvent.setup();
+        createApi();
+        renderDashboard();
+        await screen.findByText('Design system tokens');
+
+        await userEvt.keyboard('/');
+        expect(screen.getByLabelText(/search tasks/i)).toHaveFocus();
     });
 });
 

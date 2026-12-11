@@ -79,8 +79,7 @@ const TaskModal = ({ open, task, submitting, error, onClose, onSubmit }: TaskMod
 
     if (!open) return null;
 
-    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-        e.preventDefault();
+    const submitTask = () => {
         const title = values.title.trim();
         if (!title) {
             setValidationError('Please enter a task title');
@@ -93,6 +92,11 @@ const TaskModal = ({ open, task, submitting, error, onClose, onSubmit }: TaskMod
         }
         setValidationError('');
         onSubmit({ ...values, title });
+    };
+
+    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        submitTask();
     };
 
     const set = <K extends keyof TaskFormValues>(key: K, value: TaskFormValues[K]) =>
@@ -121,7 +125,17 @@ const TaskModal = ({ open, task, submitting, error, onClose, onSubmit }: TaskMod
                     </button>
                 </div>
 
-                <form onSubmit={handleSubmit} className="modal-form" noValidate>
+                <form
+                    onSubmit={handleSubmit}
+                    onKeyDown={(e) => {
+                        if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && !submitting) {
+                            e.preventDefault();
+                            submitTask();
+                        }
+                    }}
+                    className="modal-form"
+                    noValidate
+                >
                     {displayError && (
                         <div className="form-error" role="alert">
                             {displayError}
@@ -137,7 +151,11 @@ const TaskModal = ({ open, task, submitting, error, onClose, onSubmit }: TaskMod
                             className="input"
                             placeholder="e.g. Ship the quarterly report"
                             value={values.title}
-                            onChange={(e) => set('title', e.target.value)}
+                            onChange={(e) => {
+                                set('title', e.target.value);
+                                if (validationError) setValidationError('');
+                            }}
+                            aria-invalid={Boolean(displayError)}
                             maxLength={200}
                             disabled={submitting}
                             autoComplete="off"

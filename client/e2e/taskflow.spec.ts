@@ -70,7 +70,7 @@ const login = async (page: Page) => {
     await page.getByLabel(/^password$/i).fill(DEMO_PASSWORD);
     await page.getByRole('button', { name: /^sign in$/i }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Dashboard' })).toBeVisible();
-    await expect(page.getByText(/hey demo/i)).toBeVisible();
+    await expect(page.getByText(/demo's board/i)).toBeVisible();
 };
 
 // Remove leftovers of the E2E task from previous (possibly failed) runs
@@ -111,7 +111,7 @@ const assertNoHorizontalOverflow = async (page: Page) => {
 test('login page renders with no console errors', async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto('/login');
-    await expect(page.getByRole('heading', { name: 'Welcome back' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Sign in to TaskFlow' })).toBeVisible();
     await expect(page.getByLabel(/email address/i)).toBeVisible();
     await expect(page.getByRole('button', { name: /^sign in$/i })).toBeVisible();
     await page.waitForTimeout(400);
@@ -152,7 +152,7 @@ test('registration creates an account and reaches the dashboard', async ({ page 
     }
 
     await expect(page.getByRole('heading', { level: 1, name: 'Dashboard' })).toBeVisible();
-    await expect(page.getByText(/hey e2e/i)).toBeVisible();
+    await expect(page.getByText(/e2e's board/i)).toBeVisible();
 });
 
 test('login with the demo account shows the dashboard and statistics', async ({ page }) => {
@@ -182,7 +182,7 @@ test('shows the login page when authentication is missing or invalid', async ({ 
     await page.goto('/login');
     await page.evaluate(() => localStorage.setItem('taskflow_token', 'garbage.invalid.token'));
     await page.goto('/dashboard');
-    await expect(page.getByRole('heading', { name: 'Welcome back' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Sign in to TaskFlow' })).toBeVisible();
     expect(await page.evaluate(() => localStorage.getItem('taskflow_token'))).toBeNull();
 });
 
@@ -201,7 +201,7 @@ test('an expired JWT is rejected and the user is sent back to login', async ({ p
     await page.goto('/dashboard');
 
     // Backend responds 401 -> frontend clears the token and redirects
-    await expect(page.getByRole('heading', { name: 'Welcome back' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Sign in to TaskFlow' })).toBeVisible();
     expect(await page.evaluate(() => localStorage.getItem('taskflow_token'))).toBeNull();
 });
 
@@ -209,11 +209,11 @@ test('logout clears the session and protects the dashboard', async ({ page }) =>
     await login(page);
     await page.getByRole('button', { name: /log out/i }).click();
 
-    await expect(page.getByRole('heading', { name: 'Welcome back' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Sign in to TaskFlow' })).toBeVisible();
 
     // Direct navigation without a token must bounce back to login
     await page.goto('/dashboard');
-    await expect(page.getByRole('heading', { name: 'Welcome back' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Sign in to TaskFlow' })).toBeVisible();
     expect(await page.evaluate(() => localStorage.getItem('taskflow_token'))).toBeNull();
 });
 

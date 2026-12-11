@@ -1,7 +1,7 @@
 // TaskFlow - About page
 
 import { Link } from 'react-router-dom';
-import { IconLogo, IconSparkles } from '../components/Icons';
+import { IconLogo } from '../components/Icons';
 
 const features = [
     'Secure registration and login with JWT sessions',
@@ -40,9 +40,7 @@ const AboutPage = () => {
 
             <section className="about-grid">
                 <div className="about-card">
-                    <h2>
-                        <IconSparkles size={16} /> Features
-                    </h2>
+                    <h2>Features</h2>
                     <ul className="about-list">
                         {features.map((f) => (
                             <li key={f}>{f}</li>
@@ -55,13 +53,7 @@ const AboutPage = () => {
                     {techStack.map((group) => (
                         <div key={group.group} className="tech-group">
                             <span className="tech-label">{group.group}</span>
-                            <div className="tech-chips">
-                                {group.items.map((item) => (
-                                    <span key={item} className="tech-chip">
-                                        {item}
-                                    </span>
-                                ))}
-                            </div>
+                            <p className="tech-list">{group.items.join(' · ')}</p>
                         </div>
                     ))}
                 </div>
