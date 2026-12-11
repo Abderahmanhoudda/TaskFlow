@@ -1,86 +1,72 @@
 /* ============================================================
    TaskFlow - Design System
-   Premium dark glassmorphism SaaS theme: deep navy base with
-   neon blue/purple ambient light and frosted glass surfaces.
-   Readability first: without backdrop-filter support the glass
-   tokens fall back to near-opaque surfaces (see @supports).
+   Neutral dark workspace: pure #000000 canvas with #181818 / #1F1F1F
+   surfaces, Manrope typography, and restrained sky accent.
    ============================================================ */
 
 :root {
-    /* Surfaces - frosted glass (fallback alphas are near-opaque;
-       the @supports block below lowers them where supported) */
-    --bg: #0a0e17;
-    --bg-sidebar: rgba(13, 19, 32, 0.96);
-    --surface: rgba(18, 26, 43, 0.95);
-    --surface-2: rgba(23, 33, 54, 0.93);
-    --surface-3: rgba(29, 41, 66, 0.9);
-    --surface-glass: rgba(18, 26, 43, 0.92);
+    --bg: #000000;
+    --bg-sidebar: #181818;
+    --surface: #181818;
+    --surface-2: #1f1f1f;
+    --surface-3: #272727;
+    --surface-glass: #181818;
 
-    /* Glass effect controls */
     --glass-blur: 0px;
     --glass-sat: 1;
 
-    /* Borders - thin, semi-transparent, light-reflective */
-    --border: rgba(165, 185, 225, 0.14);
-    --border-2: rgba(165, 185, 225, 0.28);
-    --highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --border: #272727;
+    --border-2: #313131;
+    --highlight: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 
-    /* Text (contrast-checked: --text-3 >= 4.5:1 on surfaces) */
-    --text: #e9eef8;
-    --text-2: #a7b3c9;
-    --text-3: #7f8eaa;
+    --text: #ffffff;
+    --text-2: #d4d4d4;
+    --text-3: #a3a3a3;
 
-    /* Accents - neon blue / purple / cyan */
-    --blue: #4f8cff;
-    --blue-soft: rgba(79, 140, 255, 0.14);
-    --violet: #8b5cf6;
-    --violet-soft: rgba(139, 92, 246, 0.14);
-    --cyan: #22d3ee;
+    --blue: #3ab4e8;
+    --blue-soft: rgba(58, 180, 232, 0.14);
+    --violet: #a3a3a3;
+    --violet-soft: rgba(163, 163, 163, 0.14);
+    --cyan: #3ab4e8;
     --green: #34d399;
     --green-soft: rgba(52, 211, 153, 0.14);
     --amber: #fbbf24;
     --amber-soft: rgba(251, 191, 36, 0.14);
-    --rose: #fb7185;
-    --rose-soft: rgba(251, 113, 133, 0.14);
+    --rose: #f87171;
+    --rose-soft: rgba(248, 113, 113, 0.14);
     --danger: #f87171;
 
-    /* Shape & elevation (consistent shadow scale + neon glows) */
-    --radius-lg: 18px;
-    --radius: 14px;
-    --radius-sm: 10px;
+    --radius-lg: 16px;
+    --radius: 12px;
+    --radius-sm: 8px;
     --radius-xs: 6px;
     --radius-full: 999px;
-    --shadow: 0 12px 32px rgba(2, 6, 16, 0.45);
-    --shadow-soft: 0 4px 16px rgba(2, 6, 16, 0.3);
-    --glow-blue: 0 8px 26px rgba(79, 140, 255, 0.18);
-    --glow-violet: 0 8px 26px rgba(139, 92, 246, 0.16);
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    --shadow-soft: 0 4px 16px rgba(0, 0, 0, 0.45);
+    --glow-blue: 0 8px 24px rgba(0, 0, 0, 0.5);
+    --glow-violet: 0 8px 24px rgba(0, 0, 0, 0.5);
 
-    /* Layout & Typography */
     --sidebar-w: 250px;
-    --topbar-h: 68px;
+    --topbar-h: 64px;
     --fs-h1: 24px;
     --fs-h2: 20px;
     --fs-h3: 16px;
-    --fs-body: 15px;
-    --fs-sm: 13px;
+    --fs-body: 16px;
+    --fs-sm: 14px;
 
-    --font: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
-        Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --font: 'Manrope', ui-sans-serif, system-ui, -apple-system, sans-serif;
     --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 }
 
-/* Frosted glass where backdrop-filter is supported: surfaces turn
-   translucent and pick up blur + saturation. Everywhere else the
-   near-opaque fallbacks above keep every surface fully readable. */
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     :root {
-        --bg-sidebar: rgba(13, 19, 32, 0.72);
-        --surface: rgba(18, 26, 43, 0.62);
-        --surface-2: rgba(23, 33, 54, 0.55);
-        --surface-3: rgba(29, 41, 66, 0.52);
-        --surface-glass: rgba(18, 26, 43, 0.6);
-        --glass-blur: 16px;
-        --glass-sat: 1.5;
+        --bg-sidebar: rgba(24, 24, 24, 0.92);
+        --surface: #181818;
+        --surface-2: #1f1f1f;
+        --surface-3: #272727;
+        --surface-glass: rgba(24, 24, 24, 0.92);
+        --glass-blur: 12px;
+        --glass-sat: 1;
     }
 }
 
@@ -93,7 +79,7 @@
 
 html {
     color-scheme: dark;
-    scrollbar-color: rgba(165, 185, 225, 0.28) var(--bg);
+    scrollbar-color: #313131 var(--bg);
 }
 
 html,
@@ -110,40 +96,28 @@ body {
     color: var(--text);
     caret-color: var(--blue);
     font-size: var(--fs-body);
-    line-height: 1.55;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
 }
 
 ::selection {
-    background: rgba(79, 140, 255, 0.3);
+    background: rgba(58, 180, 232, 0.28);
     color: var(--text);
-}
-
-/* Ambient neon light behind the whole app. Glass surfaces need a
-   vibrant backdrop to refract; the orbs are static (no animation)
-   so they cost nothing per frame. */
-body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background:
-        radial-gradient(760px 520px at 8% -10%, rgba(79, 140, 255, 0.17), transparent 62%),
-        radial-gradient(700px 540px at 106% 106%, rgba(139, 92, 246, 0.16), transparent 62%),
-        radial-gradient(560px 420px at 96% 4%, rgba(34, 211, 238, 0.1), transparent 58%),
-        var(--bg);
 }
 
 h1, h2, h3, h4 {
     margin: 0;
-    font-weight: 650;
+    font-weight: 600;
     letter-spacing: -0.02em;
     line-height: 1.25;
+    text-wrap: balance;
 }
 
-p { margin: 0; }
+p {
+    margin: 0;
+    text-wrap: pretty;
+}
 
 a {
     color: var(--blue);
@@ -720,8 +694,6 @@ button { font-family: inherit; }
 
 .welcome-progress {
     min-width: 240px;
-    padding-left: 24px;
-    border-left: 1px solid var(--border);
 }
 
 .progress-meta {
@@ -751,9 +723,9 @@ button { font-family: inherit; }
     width: 100%;
     height: 100%;
     border-radius: var(--radius-full);
-    background: linear-gradient(90deg, var(--blue), var(--violet), var(--cyan));
+    background: var(--blue);
     transform-origin: left center;
-    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .progress-sub {
