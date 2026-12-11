@@ -1,24 +1,24 @@
 ---
 version: alpha
 name: TaskFlow
-description: Supabase-inspired Obsidian & Emerald Tech workspace using Geist typography, Geist Mono metrics, #090D0C/#111614 surfaces, and #10B981/#34D399 emerald accents.
+description: X-sourced Light Workspace inspired by @ui8 Web Express & Noter.ai — #FAFAFA canvas, #FFFFFF cards, #15803D emerald green accents, Geist + Geist Mono.
 colors:
-  primary: "#10b981"
-  primary-hover: "#34d399"
-  accent: "#34d399"
-  background: "#090d0c"
-  surface: "#111614"
-  surface-alt: "#171d1a"
-  surface-elevated: "#1e2622"
-  border: "#222b27"
-  border-strong: "#2f3b35"
-  text-primary: "#f8fafc"
-  text-secondary: "#d1d5db"
-  text-muted: "#9ca3af"
-  success: "#34d399"
-  warning: "#fbbf24"
-  danger: "#f87171"
-  focus: "#34d399"
+  primary: "#15803d"
+  primary-hover: "#166534"
+  accent: "#15803d"
+  background: "#fafafa"
+  surface: "#ffffff"
+  surface-alt: "#f3f4f6"
+  surface-elevated: "#e5e7eb"
+  border: "#e5e7eb"
+  border-strong: "#d1d5db"
+  text-primary: "#111827"
+  text-secondary: "#374151"
+  text-muted: "#4b5563"
+  success: "#047857"
+  warning: "#92400e"
+  danger: "#b91c1c"
+  focus: "#4f46e5"
 typography:
   h1:
     fontFamily: Geist
